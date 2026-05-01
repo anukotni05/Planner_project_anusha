@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Planner Dashboard</title>
+<style>
+:root {
+    --primary: #4F46E5;
+    --secondary: #06B6D4;
+    --bg: linear-gradient(135deg,#4F46E5,#9333EA);
+    --card: rgba(255,255,255,0.15);
+    --text: #fff;
+}
+body.dark {
+    --bg: #0F172A;
+    --card: #1E293B;
+    --text: #fff;
+}
+body {
+    margin:0;
+    font-family:Poppins;
+    background: var(--bg);
+    color: var(--text);
+    display:flex;
+}
+.sidebar {
+    width:220px;
+    height:100vh;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(15px);
+    padding:20px;
+    overflow-y:auto;
+}
+.sidebar h2 {
+    margin-bottom:20px;
+}
+
+/* SIDEBAR BUTTONS */
+.sidebar a {
+    display:block;
+    padding:10px;
+    margin:10px 0;
+    background: rgba(255,255,255,0.2);
+    border-radius:8px;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.sidebar a:hover {
+    background:#06B6D4;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main {
+    flex:1;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    display:flex;
+    justify-content:flex-end;
+    padding:15px;
+}
+
+/* ===== CARD ===== */
+.card {
+    backdrop-filter: blur(20px);
+    background: var(--card);
+    margin:20px;
+    padding:20px;
+    border-radius:15px;
+}
+
+/* ===== INPUT ===== */
+input,select {
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+    border-radius:8px;
+    border:none;
+}
+
+/* ===== BUTTON ===== */
+button {
+    padding:10px;
+    background: var(--secondary);
+    border:none;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
+}
+
+/* ===== TASK ===== */
+.task {
+    background:white;
+    color:black;
+    margin:10px 0;
+    padding:10px;
+    border-radius:10px;
+    cursor:grab;
+    transition:0.3s;
+}
+
+.task:hover {
+    transform:scale(1.02);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🔥 SIDEBAR -->
+<div class="sidebar">
+    <h2>Planner</h2>
+
+    <a href="/profile/"> Profile</a>
+    <a href="/">Dashboard</a>
+    <a href="/logout/"> Logout</a>
+
+    <!-- EXTRA SCROLL CONTENT -->
+    <a href="#">Calendar</a>
+    <a href="#">Analytics</a>
+    <a href="#">Settings</a>
+</div>
+
+<!-- 🔥 MAIN CONTENT -->
+<div class="main">
+
+<div class="navbar">
+<button onclick="toggleMode()">🌙</button>
+</div>
+
+<div class="card">
+
+<form method="POST">
+{% csrf_token %}
+
+<input name="task" placeholder="Task">
+<input type="date" name="date">
+<input type="time" name="start">
+<input type="time" name="end">
+
+<select name="priority">
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+</select>
+
+<button>Add Task</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h3>Tasks</h3>
+
+<div id="taskList">
+{% for task in tasks %}
+<div class="task" draggable="true">
+{{task.name}} | {{task.date}}
+</div>
+{% endfor %}
+</div>
+
+</div>
+
+</div>
+
+{% for task in tasks %}
+<div class="task">
+
+{{task.name}} | {{task.date}}
+
+<br>
+
+<a href="/edit/{{task.id}}">
+    <button style="background: green;">Edit</button>
+</a>
+
+<a href="/delete/{{task.id}}">
+    <button style="background:red;">Delete</button>
+</a>
+
+</div>
+{% endfor %}
+<script>
+
+// 🌙 DARK MODE
+function toggleMode(){
+    document.body.classList.toggle("dark");
+}
+
+// 🔔 NOTIFICATION
+setInterval(()=>{
+    let audio = new Audio("https://www.soundjay.com/button/beep-07.wav");
+    audio.play();
+    alert("Reminder: Check your tasks!");
+},60000);
+
+</script>
+
+</body>
+</html>

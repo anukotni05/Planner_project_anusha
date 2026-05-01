@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+
+<style>
+body {
+    margin:0;
+    font-family:Poppins;
+    background: linear-gradient(135deg,#4F46E5,#06B6D4);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* GLASS CARD */
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    padding:30px;
+    border-radius:15px;
+    width:300px;
+    text-align:center;
+    color:white;
+}
+
+/* INPUT */
+input {
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+}
+
+/* BUTTON */
+button {
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#22C55E;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    background:#16A34A;
+}
+
+/* LINK */
+a {
+    color:#fff;
+    text-decoration:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+<h2>Create Account</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<input type="text" name="username" placeholder="Username" required>
+
+<input type="email" name="email" placeholder="Email" required>
+
+<input type="password" name="password1" placeholder="Password" required>
+
+<input type="password" name="password2" placeholder="Confirm Password" required>
+
+<button>Create Account</button>
+
+</form>
+
+<p>Already have account? <a href="/index/">Login</a></p>
+
+</div>
+
+</body>
+</html>

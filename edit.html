@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Task</title>
+
+<style>
+body {
+    font-family:Poppins;
+    background: linear-gradient(135deg,#4F46E5,#9333EA);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card {
+    background:white;
+    padding:30px;
+    border-radius:15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+<h2>Edit Task ✏</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<input type="text" name="task" value="{{task.name}}">
+<input type="date" name="date" value="{{task.date}}">
+
+<button>Update</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

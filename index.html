@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body {
+    background: linear-gradient(135deg,#4F46E5,#9333EA);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Poppins;
+}
+
+.box {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter:blur(20px);
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+}
+
+/* INPUT */
+input {
+    display:block;
+    margin:10px 0;
+    padding:10px;
+    width:250px;
+    border:none;
+    border-radius:8px;
+}
+
+/* BUTTON */
+button {
+    width:100%;
+    padding:10px;
+    background:#06B6D4;
+    border:none;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* REGISTER TEXT */
+.register-text {
+    margin-top:15px;
+    color:white;
+}
+
+/* LINK */
+.register-text a {
+    color:#22C55E;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.register-text a:hover {
+    text-decoration:underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Login</h2>
+
+<form method="POST">
+{% csrf_token %}
+<input name="username" placeholder="Username" required>
+<input type="password" name="password" placeholder="Password" required>
+<button>Login</button>
+</form>
+<p class="register-text">
+    Don't have an account? 
+    <a href="/register/">Register</a>
+</p>
+
+</div>
+
+</body>
+</html>
